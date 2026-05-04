@@ -84,13 +84,11 @@ brew "zsh-completions"             # Additional Zsh completions
 # === Dotfile & Tool Management ===
 brew "chezmoi"                     # Dotfile manager
 brew "mise"                        # Polyglot version manager (replaces nvm/pyenv/etc)
-brew "stow"                        # Symlink farm manager (optional, if you prefer over chezmoi)
 
 # === Core Dev Tools ===
 brew "git"                         # Latest git (not Apple's old one)
 brew "git-delta"                   # Better git diffs
 brew "gh"                          # GitHub CLI
-brew "glab"                        # GitLab CLI
 brew "jq"                          # JSON processor
 brew "yq"                          # YAML processor
 brew "ripgrep"                     # Fast grep (rg)
@@ -147,9 +145,6 @@ cask "neovide-app"                 # Polished Neovim GUI (smooth animations, cro
 cask "obsidian"                    # Markdown knowledge base (local files, backlinks, graph view)
 cask "docker-desktop"              # Docker Desktop
 cask "meld"                        # Visual diff/merge tool
-# cask "raycast"                   # Spotlight replacement (uncomment if wanted)
-# cask "1password"                 # Password manager (uncomment if wanted)
-# cask "arc"                       # Arc browser (uncomment if wanted)
 EOF
 
 success "Homebrew packages installed."
