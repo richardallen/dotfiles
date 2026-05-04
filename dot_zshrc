@@ -1,0 +1,300 @@
+# =============================================================================
+# .zshrc — Lean Zsh config (no frameworks)
+# =============================================================================
+
+# -- Homebrew (Apple Silicon) -------------------------------------------------
+if [[ "$(uname -m)" == "arm64" ]]; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+fi
+
+# -- History ------------------------------------------------------------------
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=50000
+SAVEHIST=50000
+setopt HIST_IGNORE_ALL_DUPS    # Don't record duplicates
+setopt HIST_FIND_NO_DUPS       # Don't show duplicates when searching
+setopt HIST_REDUCE_BLANKS      # Remove superfluous blanks
+setopt SHARE_HISTORY           # Share history across sessions
+setopt APPEND_HISTORY          # Append, don't overwrite
+setopt INC_APPEND_HISTORY      # Write immediately, not on exit
+
+# -- General options ----------------------------------------------------------
+setopt AUTO_CD                 # cd by typing directory name
+setopt CORRECT                 # Suggest corrections for typos
+setopt INTERACTIVE_COMMENTS    # Allow comments in interactive shell
+setopt NO_BEEP                 # No beeping
+
+# -- Completion ---------------------------------------------------------------
+autoload -Uz compinit
+# Only regenerate compdump once per day for speed
+if [[ -n ${ZDOTDIR:-$HOME}/.zcompdump(#qN.mh+24) ]]; then
+    compinit
+else
+    compinit -C
+fi
+
+# Case-insensitive completion
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+# Menu-style completion
+zstyle ':completion:*' menu select
+# Colors in completion
+zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
+# Group completions by type
+zstyle ':completion:*' group-name ''
+zstyle ':completion:*:descriptions' format '%F{yellow}── %d ──%f'
+
+# -- Plugins (Homebrew-installed) ---------------------------------------------
+# Autosuggestions — fish-style history suggestions
+if [[ -f "$(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]]; then
+    source "$(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+fi
+
+# Syntax highlighting — real-time command coloring
+if [[ -f "$(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]]; then
+    source "$(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+fi
+
+# Extra completions
+if [[ -d "$(brew --prefix)/share/zsh-completions" ]]; then
+    FPATH="$(brew --prefix)/share/zsh-completions:$FPATH"
+fi
+
+# -- History search keybindings -----------------------------------------------
+# Up/Down arrows: search history for entries beginning with the current input
+# (not just cycling every command ever typed)
+autoload -U up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+bindkey '^[[A' up-line-or-beginning-search    # Up arrow
+bindkey '^[[B' down-line-or-beginning-search  # Down arrow
+
+# Tab: accept the autosuggestion if one is showing, otherwise normal completion
+_tab_accept_or_complete() {
+    if [[ -n "$POSTDISPLAY" ]]; then
+        zle autosuggest-accept
+    else
+        zle expand-or-complete
+    fi
+}
+zle -N _tab_accept_or_complete
+bindkey '^I' _tab_accept_or_complete
+
+# -- Terminal tab title -------------------------------------------------------
+# Sets the Ghostty tab title to "<project> · <branch>" on every prompt, so
+# tabs are easy to tell apart when multiple Claude Code sessions are open.
+_set_terminal_title() {
+    local title="${PWD##*/}"
+    local branch
+    branch=$(git symbolic-ref --short HEAD 2>/dev/null) \
+        || branch=$(git rev-parse --short HEAD 2>/dev/null)
+    [[ -n "$branch" ]] && title="$title · $branch"
+    print -Pn "\e]0;${title}\a"
+}
+precmd_functions+=(_set_terminal_title)
+
+# -- Tool integrations --------------------------------------------------------
+
+# mise — polyglot version manager
+if command -v mise &>/dev/null; then
+    eval "$(mise activate zsh)"
+fi
+
+# Starship prompt
+if command -v starship &>/dev/null; then
+    eval "$(starship init zsh)"
+fi
+
+# zoxide — smarter cd
+if command -v zoxide &>/dev/null; then
+    eval "$(zoxide init zsh)"
+fi
+
+# fzf — fuzzy finder key bindings
+if [[ -f "$HOME/.fzf.zsh" ]]; then
+    source "$HOME/.fzf.zsh"
+fi
+
+# -- Environment variables ----------------------------------------------------
+export EDITOR="nvim"
+export VISUAL="zed --wait"    # GUI editor for tools that want one
+export LANG="en_US.UTF-8"
+export LC_ALL="en_US.UTF-8"
+
+# XDG base directories
+export XDG_CONFIG_HOME="$HOME/.config"
+export XDG_DATA_HOME="$HOME/.local/share"
+export XDG_CACHE_HOME="$HOME/.cache"
+export XDG_STATE_HOME="$HOME/.local/state"
+
+# eza colors
+# Format: key=ANSI_code pairs, colon-separated
+# Core types
+export EZA_COLORS="\
+di=34;1:\
+ex=32;1:\
+ln=36;1:\
+or=31;1:\
+fi=0:\
+da=2:\
+sn=33:\
+sb=33:\
+uu=32:\
+un=31:\
+gu=32:\
+gn=31:\
+ga=32:\
+gm=33:\
+gd=31:\
+gv=35:\
+gt=2:\
+*.ts=36:\
+*.tsx=36:\
+*.js=33:\
+*.jsx=33:\
+*.py=34:\
+*.rs=31:\
+*.go=36:\
+*.sh=32:\
+*.bash=32:\
+*.zsh=32:\
+*.json=33:\
+*.toml=33:\
+*.yaml=33:\
+*.yml=33:\
+*.env=33:\
+*.md=35:\
+*.png=35;1:\
+*.jpg=35;1:\
+*.jpeg=35;1:\
+*.gif=35;1:\
+*.svg=35;1:\
+*.zip=31:\
+*.tar=31:\
+*.gz=31:\
+*.bz2=31:\
+*.xz=31"
+
+# Rust / Cargo
+[[ -f "$HOME/.cargo/env" ]] && source "$HOME/.cargo/env"
+
+# Go
+export GOPATH="$HOME/go"
+export PATH="$GOPATH/bin:$PATH"
+
+# Local bin
+export PATH="$HOME/.local/bin:$PATH"
+
+# pnpm
+export PNPM_HOME="$HOME/.local/share/pnpm"
+export PATH="$PNPM_HOME/bin:$PNPM_HOME:$PATH"
+
+# -- Aliases ------------------------------------------------------------------
+
+# Navigation
+alias ..="cd .."
+alias ...="cd ../.."
+alias ....="cd ../../.."
+
+# Modern replacements
+alias ls="eza --icons --group-directories-first"
+alias ll="eza -la --icons --group-directories-first --git"
+alias lt="eza -la --icons --tree --level=2"
+alias la="eza -a --icons --group-directories-first"
+alias ld="eza -lD --icons"
+alias lS="eza -la --icons --sort=size --reverse"
+alias lG="eza -la --icons --group-directories-first --git"
+alias cat="bat --paging=never"
+alias plaincat="command cat"
+alias grep="rg"
+alias find="fd"
+
+# Git (keep it short — lazygit handles the rest)
+alias g="git"
+alias gs="git status"
+alias ga="git add"
+alias gc="git commit"
+alias gp="git push"
+alias gl="git log --oneline --graph --decorate -20"
+alias gd="git diff"
+alias gco="git checkout"
+alias gb="git branch"
+alias lg="lazygit"
+
+# Kubernetes
+alias k="kubectl"
+alias kx="kubectx"
+alias kn="kubens"
+alias kgp="kubectl get pods"
+alias kgs="kubectl get services"
+alias kgd="kubectl get deployments"
+
+# Docker
+alias d="docker"
+alias dc="docker compose"
+alias dps="docker ps --format 'table {{.ID}}\t{{.Names}}\t{{.Status}}\t{{.Ports}}'"
+
+# Node / pnpm
+alias p="pnpm"
+alias pi="pnpm install"
+alias pa="pnpm add"
+alias pad="pnpm add -D"
+alias pr="pnpm run"
+alias pd="pnpm dev"
+alias pb="pnpm build"
+alias pt="pnpm test"
+alias px="pnpm dlx"
+
+# Python / uv
+alias py="python3"
+alias uvs="uv sync"
+alias uvr="uv run"
+alias uva="uv add"
+alias uvv="uv venv"
+
+# Neovim
+alias vi="nvim"
+alias vim="nvim"
+
+# Misc
+alias reload="exec $SHELL"
+alias path='echo -e ${PATH//:/\\n}'
+alias myip="curl -s ifconfig.me"
+alias weather="curl -s wttr.in"
+alias cls="clear"
+
+# -- Functions ----------------------------------------------------------------
+
+# Create directory and cd into it
+mkcd() {
+    mkdir -p "$1" && cd "$1"
+}
+
+# Quick project scaffolding
+newproject() {
+    local name="${1:?Usage: newproject <name>}"
+    mkdir -p "$name" && cd "$name"
+    git init
+    echo "node_modules/\n.env\n.DS_Store\ndist/\n*.log" > .gitignore
+    echo "# $name" > README.md
+    echo "Created project: $name"
+}
+
+# Find and kill process on a port
+killport() {
+    local port="${1:?Usage: killport <port>}"
+    lsof -ti ":$port" | xargs kill -9 2>/dev/null && echo "Killed process on port $port" || echo "No process on port $port"
+}
+
+# Quick HTTP server
+serve() {
+    local port="${1:-8000}"
+    python3 -m http.server "$port"
+}
+
+# -- Claude Code configuration ------------------------------------------------
+# Uncomment to set default model or other env vars:
+# export ANTHROPIC_API_KEY="your-key-here"
+# export CLAUDE_CODE_USE_BEDROCK=0
+
+# -- Local overrides (machine-specific, not committed) ------------------------
+[[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"

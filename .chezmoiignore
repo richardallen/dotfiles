@@ -1,0 +1,10 @@
+# Files in the dotfiles repo that should NOT be deployed to the home directory.
+# Everything without a `dot_` prefix (or not inside `dot_config/`, etc.) would
+# otherwise be copied to ~/ as-is by `chezmoi apply`.
+
+bootstrap.sh
+install-vscode-extensions.sh
+README.md
+CLAUDE.md
+.claude
+.git

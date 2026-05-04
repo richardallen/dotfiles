@@ -1,0 +1,34 @@
+# =============================================================================
+# mise Global Configuration
+# ~/.config/mise/config.toml
+#
+# Docs: https://mise.jdx.dev/configuration.html
+# =============================================================================
+
+[tools]
+# Node.js — use the latest LTS
+node = "lts"
+
+# Python — pin to a minor version for stability
+python = "3.12"
+
+# Go — track latest
+go = "latest"
+
+# Rust is managed by rustup, not mise
+# rust = "stable"  # Uncomment if you want mise to manage Rust too
+
+# -- Optional: Uncomment tools as needed --
+# java = "corretto-21"
+# terraform = "latest"
+# kubectl = "latest"
+
+[settings]
+# Automatically install missing tools when entering a directory with .mise.toml
+auto_install = true
+
+# Trust all config files (set to false if you want to approve each one)
+trusted_config_paths = ["~/projects"]
+
+# Use .tool-versions files for compatibility with asdf
+legacy_version_file = true

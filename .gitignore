@@ -1,0 +1,11 @@
+# Claude Code per-machine settings (not portable)
+.claude/settings.local.json
+
+# macOS
+.DS_Store
+._*
+
+# Editor swap/backup
+*.swp
+*.swo
+*~

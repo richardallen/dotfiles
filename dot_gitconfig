@@ -1,0 +1,139 @@
+# =============================================================================
+# Git Configuration — ~/.gitconfig
+# =============================================================================
+
+[user]
+    name = Richard Allen
+    email = 1038595+richardallen@users.noreply.github.com
+    # signingkey = <your GPG key>  # Uncomment for commit signing
+
+[init]
+    defaultBranch = main
+
+[core]
+    editor = code --wait
+    pager = delta
+    autocrlf = input
+    ignorecase = false
+    # Use a global gitignore
+    excludesFile = ~/.gitignore_global
+
+[pull]
+    rebase = true
+
+[push]
+    default = current
+    autoSetupRemote = true
+    followTags = true
+
+[fetch]
+    prune = true
+    pruneTags = true
+
+[merge]
+    conflictstyle = zdiff3
+    tool = meld
+
+[mergetool]
+    keepBackup = false
+    prompt = false
+
+[mergetool "meld"]
+    cmd = meld "$LOCAL" "$MERGED" "$REMOTE" --output "$MERGED"
+    trustExitCode = true
+
+[diff]
+    algorithm = histogram
+    colorMoved = default
+    renames = copies
+    tool = meld
+
+[difftool]
+    prompt = false
+
+[difftool "meld"]
+    cmd = meld "$LOCAL" "$REMOTE"
+
+[rebase]
+    autoStash = true
+    autoSquash = true
+
+# -- Delta (better diffs) -----------------------------------------------------
+[interactive]
+    diffFilter = delta --color-only
+
+[delta]
+    navigate = true
+    line-numbers = true
+    side-by-side = true
+    syntax-theme = "Catppuccin Mocha"
+    dark = true
+    hyperlinks = true
+
+# -- Aliases ------------------------------------------------------------------
+[alias]
+    # Status
+    s = status -sb
+
+    # Logging
+    lg = log --oneline --graph --decorate --all -20
+    ll = log --pretty=format:'%C(yellow)%h%Creset %s %C(green)(%cr)%Creset %C(bold blue)<%an>%Creset' --abbrev-commit -20
+    last = log -1 HEAD --stat
+
+    # Branching
+    co = checkout
+    cb = checkout -b
+    br = branch -v
+    brd = branch -d
+    brD = branch -D
+
+    # Committing
+    cm = commit -m
+    ca = commit --amend --no-edit
+    unstage = reset HEAD --
+    undo = reset --soft HEAD~1
+
+    # Stashing
+    sl = stash list
+    sp = stash pop
+    ss = stash push -m
+
+    # Working with remotes
+    sync = !git fetch --all --prune # && git rebase origin/main
+
+    # Cleanup merged branches
+    cleanup = "!git branch --merged | grep -v '\\*\\|main\\|master\\|develop' | xargs -n 1 git branch -d"
+
+    # Show what I did today
+    today = log --since='00:00:00' --all --no-merges --oneline --author='$(git config user.email)'
+
+    # Interactive rebase shortcut
+    ri = "!f() { git rebase -i HEAD~${1:-5}; }; f"
+
+    # Visual diff/merge with Meld
+    vd = difftool
+    vm = mergetool
+
+# -- URL shorthands -----------------------------------------------------------
+[url "git@github.com:"]
+    insteadOf = gh:
+    pushInsteadOf = https://github.com/
+
+# -- Credential helper --------------------------------------------------------
+[credential]
+    helper = osxkeychain
+
+# -- GitHub CLI ---------------------------------------------------------------
+[credential "https://github.com"]
+    helper = !/opt/homebrew/bin/gh auth git-credential
+
+# -- Commit signing (uncomment to enable) -------------------------------------
+# [commit]
+#     gpgsign = true
+# [tag]
+#     gpgsign = true
+# [gpg]
+#     format = ssh
+# [gpg "ssh"]
+#     program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
+#     allowedSignersFile = ~/.ssh/allowed_signers

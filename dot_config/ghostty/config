@@ -1,0 +1,55 @@
+# =============================================================================
+# Ghostty Configuration
+# macOS: ~/Library/Application Support/com.mitchellh.ghostty/config
+# Linux: ~/.config/ghostty/config
+#
+# Docs: https://ghostty.org/docs/config
+# Browse all options: ghostty +show-config --default --docs | less
+# =============================================================================
+
+# -- Font ---------------------------------------------------------------------
+font-family = "JetBrainsMono Nerd Font"
+font-size = 14
+font-thicken = true
+
+# -- Theme --------------------------------------------------------------------
+# Ghostty ships with 300+ themes. List them: ghostty +list-themes
+# Use "auto" to follow macOS light/dark mode
+theme = light:catppuccin-latte,dark:catppuccin-mocha
+
+# -- Window -------------------------------------------------------------------
+window-padding-x = 8
+window-padding-y = 4
+window-padding-balance = true
+macos-titlebar-style = tabs
+window-save-state = always
+background-opacity = 0.96
+background-blur-radius = 20
+
+# -- Cursor -------------------------------------------------------------------
+cursor-style = block
+cursor-style-blink = false
+shell-integration-features = cursor,sudo,title
+
+# -- Keybindings (sensible macOS defaults are built-in) -----------------------
+# Quick Terminal — drop-down terminal on hotkey
+keybind = global:cmd+grave_accent=toggle_quick_terminal
+quick-terminal-position = bottom
+quick-terminal-animation-duration = 0.15
+
+# -- Clipboard ----------------------------------------------------------------
+clipboard-read = allow
+clipboard-write = allow
+copy-on-select = clipboard
+
+# -- Mouse --------------------------------------------------------------------
+mouse-hide-while-typing = true
+
+# -- Misc ---------------------------------------------------------------------
+confirm-close-surface = false
+auto-update = check
+
+# -- SSH compatibility --------------------------------------------------------
+# Remote servers may not have ghostty terminfo; fall back gracefully
+# Uncomment if you encounter issues:
+# term = xterm-256color

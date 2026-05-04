@@ -1,0 +1,15 @@
+# =============================================================================
+# chezmoi Configuration
+# ~/.config/chezmoi/chezmoi.toml
+# =============================================================================
+
+[edit]
+    command = "code"
+    args = ["--wait"]
+
+[merge]
+    command = "code"
+    args = ["--wait", "--diff"]
+
+[diff]
+    pager = "delta"

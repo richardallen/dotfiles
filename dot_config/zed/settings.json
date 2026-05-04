@@ -1,0 +1,221 @@
+{
+  // ==========================================================================
+  // Zed Settings — ~/.config/zed/settings.json
+  //
+  // Docs: https://zed.dev/docs/reference/all-settings
+  // ==========================================================================
+
+  // -- Extensions (auto-install on startup) ----------------------------------
+  // Covers file types set as Zed-default by bootstrap.sh that aren't built in.
+  "auto_install_extensions": {
+    "ruby": true,
+    "swift": true,
+    "kotlin": true,
+    "sql": true,
+    "php": true,
+    "restructuredtext": true,
+    "dockerfile": true,
+    "toml": true
+  },
+
+  // -- Theme & Appearance ----------------------------------------------------
+  "theme": {
+    "mode": "system",
+    "light": "Catppuccin Latte",
+    "dark": "Catppuccin Mocha"
+  },
+  "icon_theme": "catppuccin-mocha",
+
+  // -- Font ------------------------------------------------------------------
+  "ui_font_size": 15,
+  "buffer_font_family": "JetBrainsMono Nerd Font",
+  "buffer_font_size": 14,
+  "buffer_font_features": {
+    "calt": true,
+    "liga": true
+  },
+
+  // -- Editor ----------------------------------------------------------------
+  "tab_size": 2,
+  "hard_tabs": false,
+  "format_on_save": "on",
+  "ensure_final_newline_on_save": true,
+  "remove_trailing_whitespace_on_save": true,
+  "show_whitespaces": "boundary",
+  "soft_wrap": "none",
+  "scroll_beyond_last_line": "one_page",
+  "relative_line_numbers": false,
+  "cursor_blink": false,
+  "scrollbar": {
+    "show": "auto"
+  },
+  "indent_guides": {
+    "enabled": true,
+    "coloring": "indent_aware"
+  },
+  "inlay_hints": {
+    "enabled": true,
+    "show_type_hints": true,
+    "show_parameter_hints": true
+  },
+
+  // -- Terminal ---------------------------------------------------------------
+  "terminal": {
+    "font_family": "JetBrainsMono Nerd Font",
+    "font_size": 13,
+    "shell": {
+      "program": "zsh"
+    },
+    "copy_on_select": true
+  },
+
+  // -- Git -------------------------------------------------------------------
+  "git": {
+    "enabled": true,
+    "autoFetch": true,
+    "inline_blame": {
+      "enabled": true
+    }
+  },
+
+  // -- File management -------------------------------------------------------
+  "file_scan_exclusions": [
+    "**/.DS_Store",
+    "**/.git",
+    "**/node_modules",
+    "**/dist",
+    "**/build",
+    "**/__pycache__",
+    "**/target",
+    "**/.venv",
+    "**/coverage"
+  ],
+
+  // -- Biome LSP (require config file so it only runs in Biome projects) -----
+  "lsp": {
+    "biome": {
+      "settings": {
+        "require_config_file": true
+      }
+    }
+  },
+
+  // -- Language-specific settings --------------------------------------------
+  // Biome is configured per-language (not globally) per official guidance
+
+  "languages": {
+    "TypeScript": {
+      "language_servers": ["typescript-language-server", "biome", "..."],
+      "formatter": {
+        "language_server": {
+          "name": "biome"
+        }
+      },
+      "code_actions_on_format": {
+        "source.fixAll.biome": true,
+        "source.organizeImports.biome": true
+      }
+    },
+    "TSX": {
+      "language_servers": ["typescript-language-server", "biome", "..."],
+      "formatter": {
+        "language_server": {
+          "name": "biome"
+        }
+      },
+      "code_actions_on_format": {
+        "source.fixAll.biome": true,
+        "source.organizeImports.biome": true
+      }
+    },
+    "JavaScript": {
+      "language_servers": ["typescript-language-server", "biome", "..."],
+      "formatter": {
+        "language_server": {
+          "name": "biome"
+        }
+      },
+      "code_actions_on_format": {
+        "source.fixAll.biome": true,
+        "source.organizeImports.biome": true
+      }
+    },
+    "JSX": {
+      "language_servers": ["typescript-language-server", "biome", "..."],
+      "formatter": {
+        "language_server": {
+          "name": "biome"
+        }
+      },
+      "code_actions_on_format": {
+        "source.fixAll.biome": true,
+        "source.organizeImports.biome": true
+      }
+    },
+    "JSON": {
+      "language_servers": ["biome", "..."],
+      "formatter": {
+        "language_server": {
+          "name": "biome"
+        }
+      }
+    },
+    "JSONC": {
+      "language_servers": ["biome", "..."],
+      "formatter": {
+        "language_server": {
+          "name": "biome"
+        }
+      }
+    },
+    "CSS": {
+      "language_servers": ["biome", "..."],
+      "formatter": {
+        "language_server": {
+          "name": "biome"
+        }
+      }
+    },
+    "Python": {
+      "tab_size": 4,
+      "formatter": {
+        "language_server": {
+          "name": "ruff"
+        }
+      },
+      "code_actions_on_format": {
+        "source.fixAll.ruff": true,
+        "source.organizeImports.ruff": true
+      }
+    },
+    "Go": {
+      "formatter": {
+        "language_server": {
+          "name": "gopls"
+        }
+      },
+      "code_actions_on_format": {
+        "source.organizeImports": true
+      }
+    },
+    "Rust": {
+      "formatter": {
+        "language_server": {
+          "name": "rust-analyzer"
+        }
+      }
+    }
+  },
+
+  // -- AI / Assistant --------------------------------------------------------
+  "assistant": {
+    "enabled": true,
+    "version": "2"
+  },
+
+  // -- Telemetry (disable) ---------------------------------------------------
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false
+  }
+}
